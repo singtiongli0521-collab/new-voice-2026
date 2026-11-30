@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新聲代〈修復與照顧的故事〉節目冊</title>
+<meta name="description" content="新聲代〈修復與照顧的故事〉線上節目冊：2026.12.05 白丁書店，免費入場。">
+<meta property="og:title" content="新聲代〈修復與照顧的故事〉">
+<meta property="og:description" content="2026.12.05（六）15:00–16:00｜白丁書店｜免費入場">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>
+:root{
+  --ivory:#FFFFF0;
+  --rust:#B7410E;
+  --rust-lt:#E8774A;      /* 深底上用的鐵鏽亮階，確保文字對比 */
+  --coffee:#3B2F2F;
+  --coffee-dk:#2E2424;
+  --coffee-lt:#4A3C3B;
+  --sage:#B2B8A3;
+  --bg:var(--coffee);
+  --ink:var(--ivory);
+  --rule:rgba(178,184,163,.28);
+  --measure:34rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Serif TC","Songti TC",serif;line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  /* 淡淡的紙張顆粒 */
+  background-image:radial-gradient(rgba(255,255,240,.04) 1px,transparent 1px);
+  background-size:4px 4px;
+}
+img{max-width:100%;display:block}
+a{color:var(--rust-lt);text-underline-offset:.25em}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--rust-lt);outline-offset:3px}
+.wrap{max-width:var(--measure);margin:0 auto;padding:0 1.35rem}
+section{padding:2.8rem 0}
+section+section{border-top:1px solid var(--rule)}
+h2{
+  font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:.85rem;letter-spacing:.3em;
+  margin:0 0 1.4rem;color:var(--rust-lt);
+}
+h2::before{content:"";display:inline-block;width:1.6rem;height:.3rem;background:var(--rust-lt);margin-right:.8rem;vertical-align:.15em}
+
+/* 封面 */
+.cover{padding:1.2rem 0 0;position:relative}
+.cover figure{margin:0;box-shadow:0 22px 44px -16px rgba(0,0,0,.6);border-radius:2px;overflow:hidden}
+.cover img{width:100%;height:auto}
+.hero{padding:1.8rem 0 0}
+.hero .kicker{font-family:"Noto Sans TC",sans-serif;font-size:.78rem;letter-spacing:.3em;color:var(--sage);margin:0}
+.hero h1{font-family:"Noto Sans TC",sans-serif;font-weight:300;font-size:clamp(2rem,9vw,2.8rem);line-height:1.2;margin:.4rem 0 .2rem;letter-spacing:.08em}
+.hero h1 small{display:block;font-size:.5em;font-weight:400;letter-spacing:.16em;color:var(--rust-lt);margin-top:.5rem}
+.hero .when{margin:1.2rem 0 0;font-family:"Noto Sans TC",sans-serif;letter-spacing:.1em;color:var(--sage)}
+
+/* 暖色漸層光暈（取自色卡 Gradient） */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 45% at 100% 0%,rgba(183,65,14,.28),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(178,184,163,.10),transparent 70%);
+}
+
+/* 目錄 */
+.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--coffee) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin-top:2rem}
+.toc ul{list-style:none;margin:0 auto;padding:.7rem 1.35rem;max-width:var(--measure);display:flex;gap:1.3rem;overflow-x:auto;white-space:nowrap;font-family:"Noto Sans TC",sans-serif;font-size:.82rem;letter-spacing:.14em}
+.toc a{color:var(--sage);text-decoration:none}
+.toc a:hover{color:var(--rust-lt)}
+html{scroll-padding-top:3.6rem}
+
+/* 基本資訊 */
+dl.info{margin:0;display:grid;grid-template-columns:4.6rem 1fr;gap:.9rem 1rem}
+dl.info dt{font-family:"Noto Sans TC",sans-serif;font-size:.8rem;letter-spacing:.2em;color:var(--sage);padding-top:.25rem}
+dl.info dd{margin:0}
+dl.info .free{display:inline-block;background:var(--rust);color:var(--ivory);font-family:"Noto Sans TC",sans-serif;font-size:.8rem;letter-spacing:.2em;padding:.05rem .7rem;border-radius:2px}
+.addr{display:block;color:var(--sage);font-size:.9rem}
+
+/* 待補內容的提示（正式上線前移除） */
+.todo{border:1px dashed var(--rust-lt);padding:1rem 1.1rem;border-radius:3px;color:var(--sage);font-size:.92rem;background:rgba(183,65,14,.12)}
+
+/* 曲目 */
+.songs{list-style:none;margin:0;padding:0;counter-reset:s}
+.songs details{border-bottom:1px solid var(--rule)}
+.songs summary{cursor:pointer;list-style:none;padding:1rem 0;display:flex;gap:1rem;align-items:baseline}
+.songs summary::-webkit-details-marker{display:none}
+.songs summary::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:"Noto Sans TC",sans-serif;font-size:.8rem;color:var(--rust-lt);letter-spacing:.1em}
+.songs .lyrics{padding:0 0 1.4rem 2.2rem;white-space:pre-line;color:var(--sage)}
+
+footer{padding:2.5rem 0 3.5rem;text-align:center;font-family:"Noto Sans TC",sans-serif;font-size:.78rem;letter-spacing:.2em;color:var(--sage)}
+
+.hero h1 small{color:var(--rust-lt)}
+.people{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.people li{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;align-items:baseline;padding:1rem 1.1rem;background:var(--coffee-lt);border-left:.3rem solid var(--rust);border-radius:2px}
+.people .role{font-family:"Noto Sans TC",sans-serif;font-size:.78rem;letter-spacing:.14em;color:var(--sage)}
+.people .name{font-size:1.15rem;letter-spacing:.12em}
+.social{margin-top:1.4rem;font-family:"Noto Sans TC",sans-serif;font-size:.88rem;letter-spacing:.1em;color:var(--sage)}
+.social a{color:var(--ivory);text-decoration-color:var(--rust-lt)}
+.songs summary{font-size:1.05rem;letter-spacing:.06em}
+.songs summary::after{content:"+";margin-left:auto;color:var(--rust-lt);font-family:"Noto Sans TC",sans-serif;transition:transform .2s}
+.songs details[open] summary::after{transform:rotate(45deg)}
+.songs .lyrics{color:var(--ivory);opacity:.9;line-height:2.05;font-size:.98rem}
+.songs .credit{display:block;margin-bottom:.8rem;font-family:"Noto Sans TC",sans-serif;font-size:.78rem;letter-spacing:.14em;color:var(--sage)}
+.songs li.encore{display:flex;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--rule);font-size:1.05rem;letter-spacing:.06em}
+.songs li.encore::before{content:"ENCORE";font-family:"Noto Sans TC",sans-serif;color:var(--rust-lt);font-size:.68rem;letter-spacing:.1em;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.songs summary::after{transition:none}}
+.bio{margin:0 0 1.8rem}
+.bio h3{font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:1.4rem;letter-spacing:.14em;margin:0 0 1rem}
+.bio h3 small{display:block;margin-top:.2rem;font-size:.78rem;font-weight:400;letter-spacing:.2em;color:var(--rust-lt)}
+.bio p{margin:0 0 1rem;font-size:.97rem}
+.bio .social{margin-top:1.2rem}
+.band{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.band li{display:flex;flex-direction:column;gap:.15rem}
+.band img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px;margin-bottom:.6rem;box-shadow:0 14px 28px -14px rgba(0,0,0,.6)}
+.band .role{font-family:"Noto Sans TC",sans-serif;font-size:.78rem;letter-spacing:.2em;color:var(--rust-lt)}
+.band .name{font-size:1.15rem;letter-spacing:.12em}
+</style>
+</head>
+<body>
+
+<header class="cover wrap">
+  <figure><img src="assets/poster.jpg" alt="新聲代節目海報：吳易叡，照顧和修復的故事，2026年12月5日" width="723" height="1024" fetchpriority="high"></figure>
+  <div class="hero">
+    <p class="kicker">NEW VOICE · NEW GEN　聆賞世代聲音</p>
+    <h1>新聲代<small>修復與照顧的故事</small></h1>
+    <p class="when">2026.12.05（六）15:00–16:00｜白丁書店</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="節目冊目錄">
+  <ul>
+    <li><a href="#info">資訊</a></li>
+    <li><a href="#songs">曲目</a></li>
+    <li><a href="#people">人員</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+  <section id="info">
+    <h2>基本資訊</h2>
+    <dl class="info">
+      <dt>演出</dt><dd>新聲代〈修復與照顧的故事〉</dd>
+      <dt>時間</dt><dd>2026.12.05（六）15:00－16:00</dd>
+      <dt>地點</dt><dd>白丁書店<span class="addr">臺南市白河區昇安里40之13號</span></dd>
+      <dt>入場</dt><dd><span class="free">免費</span></dd>
+      <dt>主辦單位</dt><dd>臺南市政府文化局</dd>
+      <dt>執行單位</dt><dd>社團法人臺南市南瀛文化協會</dd>
+      <dt>協辦單位</dt><dd>新營社區大學</dd>
+    </dl>
+  </section>
+
+  <section id="songs">
+    <h2>曲目與歌詞</h2>
+    <ol class="songs">
+      <li><details><summary>落雨彼日</summary><div class="lyrics">落雨彼日，天氣恟恟反冷。
+田頭圳水無巡，田尾稻花袂媠；
+菸才剝離，稻期接續，日子免閣疏開。
+
+日頭著還袂落山，那會看無田岸？揣無依偎
+我無張無持跋入路溝，三月初九黃昏的時，落雨彼日
+雨水沃澹路燈，點燾的菸骨猶袂燾盡，
+是怎樣這個黃昏，比一般時過了較緊？
+
+敢是眠夢？若是，安怎袂有清醒？
+我看著鋤頭變作槍尾刀、圳水溪水轉濁；
+菸葉稻花染著紅、雞仔鳥仔亦袂赴走閃。
+
+彼日了後，月娘惦惦毋走，
+據在風透、無管雨刮，徛佇天邊，陪汝聽候。
+
+已經袂記得菸味，只剩暗頓的芳氣，
+只是我的雙腳伸攏袂直、兩蕊目睭攏撐袂開。
+請你免替我驚疑，佇溝底有真濟人作陣；
+佇汝睏袂落眠的時，我攏會轉去看汝。</div></details></li>
+      <li><details><summary>山城</summary><div class="lyrics">行對山內，揹著失傳ê記智
+輪轉[lûn-tsuán]人生，捾[kuānn]一跤空虛ê柴箱
+日影無心，印刻佇瑯嶠[lông-kiâu]歲月
+過路ê人，干單欣羨四季如春
+
+搬山涉水，為著切斷離鄉ê稀微
+兩條幼絲，相招伴走若近若離
+一線欲補，渡過黑水溝搮裂ê舊衫
+一線欲縫，開墾統領埔撞破ê新岫
+
+一支手玎玎璫璫，掌頭幾條皺痕算袂離
+一段路碌碌砳砳，予咱閣唱起彼條牛尾絆
+彼个黃昏，賰你一个人影
+牽起竹仔枝，予人想起透風ê時</div></details></li>
+      <li><details><summary>向望</summary><div class="lyrics">人講你是好漢 我就哮矣
+我甘願你 單是囡仔的老父
+老母佮囝兒的目神啊
+是我永遠永遠的痛
+
+故鄉的風 無情 無情吹絞
+故鄉的海 無情 無情湧陵
+我單是按呢直直向望
+咱蹛佇故鄉
+你落田 我煮飯
+
+久長的寂寞我毋驚
+無情的海風我亦毋驚
+知影你定著會佇的確的時倒轉來</div></details></li>
+      <li><details><summary>心悶</summary><div class="lyrics">按怎憂悶，按怎毋睏；
+無時無陣，清醒失魂。
+毋知月光，毋知日長；
+無影無跡，枉費青春。
+
+春雨袂煞，時間落霜；
+半暝三更，一日準算。
+熱熱愛情，親像火印；
+年那久月那深，猶是心悶。
+
+想著彼个寒天咱歡喜約束做伴
+彼年春天雷聲響袂煞
+
+彼日又閣眠夢著你，
+膽膽行過來共阮相借問；
+講日後花開的時陣若轉來，
+敢閣有機會接紲緣份？
+
+彼日又閣眠夢著你，
+雄雄驚心身軀直直顫；
+講是無張無持，跋落坑崁，
+揣無一个所在thang好伸。
+
+彼日猶原眠夢著你，
+時煞毋知欲佗位軁；
+茫茫渺渺，目空烏荒，
+掠準已經袂閣有天光。</div></details></li>
+      <li><details><summary>有無</summary><div class="lyrics"><span class="credit">詞曲｜林生祥／王昭華</span>人生無定著 世事歹按算
+反身的 chance 有抑無
+落塗八字命 隨人好額散
+夠力的 back 有抑無
+
+有地 有天 有星 有日月
+有破厝 有田路 有草仔花
+有目 有耳 有鼻 有舌
+有這身情義 有知己
+
+如夢幻 如泡影 如露亦如電
+如夢幻 如泡影 如露亦如電
+
+無地 無天 無星 無日月
+無厝 無田路 無草仔花
+無看兮 無聽兮 無鼻兮 無啖兮
+無空思夢想 無代誌
+
+歕風一喙菸
+lighter 火隨化
+菸頭菸屎 有抑無
+菸味粉味 有抑無</div></details></li>
+      <li><details><summary>靠天來看顧</summary><div class="lyrics">無山無溪，也無海通倚
+日頭赤焱焱，隨人顧性命
+寒天若到 一片坱坱飛的塗沙
+
+古早古早 已經徙來到遮
+拆食牛肉 是咱徛起的名
+土地遮爾竭(khia̍t)，猶是有
+蘆筍、西瓜、塗豆通種來食
+
+大圳起好勢水來矣
+哪會跤手煞烏，鼻仔目喙也爛
+查埔、查某、老人、囡仔
+啥人閣敢倚?
+
+親像予人咒讖了後
+彼个袂醒的牛肉寮
+行過復榮的門跤口
+聽候大同的新庄頭
+
+豐收安定的住所
+變做遠遠恬靜的荒埔
+毋願離開的苦楚
+甘願靠天來看顧
+
+無影無跡，仝款無依無倚
+仝款个日頭 赤焱焱
+
+敢是你？元帥
+是你咧看顧</div></details></li>
+      <li><details><summary>上短的吩咐</summary><div class="lyrics">一目nih仔過了十三冬
+攏是你惦惦行佇頭前
+做你跳 做你走 做你滒kah滿面豆花
+攏無欲等我交代 OK
+
+作伴是一件艱苦的代誌
+對你來講顛倒簡單
+做你討食兼司奶 做你金金kah我看
+一世人等我一句 OK(spoken)
+
+可能毋知我逐工的操煩
+絕對詳細我到厝的時間
+只是你的腳步 迒kah愈來愈重
+咱的身影 拖kah愈來愈長
+到你袂行  嘛是一兩三工
+
+敢袂當 陪我 加一鏨仔
+敢有機會 聽著你的原諒 是你
+教我對人著愛客氣
+時不時愛越頭探望
+
+佇夢中 敢嘛有春夏秋冬
+敢有機會 通好做伙大漢 那
+無 著學你規工蜇神
+日子敢會過了較慢？
+
+敢袂當 陪我 加一鏨仔
+敢有機會 聽著你講想我 是你
+教我做人愛溫柔
+會記得停睏歇喘
+
+佇夢中 敢嘛有春夏秋冬
+敢有機會 會當做伙食老 這個
+世界 沓沓leh 敗壞 佳在我
+綴袂著你 此遍 毋免等我的吩咐
+做你行</div></details></li>
+      <li><details><summary>紩</summary><div class="lyrics">一軀膨紗會當穿偌久
+佇出外的日子 袂感覺寒
+下晡的酣眠 會當歇寡長
+跛反的人生 才袂感覺黑暗
+
+有偌濟擺 想欲越頭離開
+離開風吹雨淋 漏水的布棚
+有寡濟問題 想欲做一改問
+是安怎連想欲細聲的機會攏無
+
+若不是你 我的心袂遮疼
+若不是你 我的手袂牽遮絚
+一領衫 穿咧紩 穿咧縫
+怨針怨線 袂怨上親的生份人
+總是花無百日紅
+毋甘賰你一個 孤單楗佇遐
+
+一張棉被 蓋咧補 蓋咧曝
+對中秋 到霜降 到隔轉年春
+幾落冬 薄薄一領 攏袂想欲換</div></details></li>
+    </ol>
+  </section>
+
+  <section id="people">
+    <h2>演出人員</h2>
+    <article class="bio">
+      <h3>吳易叡 <small>創作、演唱、鍵盤</small></h3>
+      <p>詞曲創作者。文學音樂團體鬥鬧熱成員，作品含《河－賴和音樂專輯》（2005）、《自由花－賴河音樂專輯II》（2024）。曾獲台南Sing時代之歌決選入圍（2025）、〈台灣人民自救宣言〉60週年徵件詞曲類佳作（2024）。</p>
+      <p>近年劇場、影視配樂作品含《鰇魚糜ê滋味》（夾腳拖劇團，2025）、Taiwan, Undaunted（Taiwan Plus，2024）、《再見1987》主題曲〈春天的歌〉（與呂美親創作）。</p>
+      <p>同時為成功大學不分系教授，專長為醫學史、科技與社會研究，著有《度量瘋狂－精神疾病和世界衛生組織的科學主義》（左岸，2024）。</p>
+      <p class="social">追蹤吳易叡：<a href="https://www.instagram.com/harry.wooo/" target="_blank" rel="noopener">Instagram @harry.wooo</a></p>
+    </article>
+    <ul class="band">
+      <li>
+        <img src="assets/chen.jpg" alt="陳啟原彈奏吉他" width="900" height="600" loading="lazy" style="object-position:45% 30%">
+        <span class="role">吉他</span><span class="name">陳啟原</span>
+      </li>
+      <li>
+        <img src="assets/tang.jpg" alt="湯崴凱與手鼓合照" width="600" height="900" loading="lazy" style="object-position:50% 25%">
+        <span class="role">打擊</span><span class="name">湯崴凱</span>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer>臺南市政府文化局 ‧ 南瀛文化協會 ‧ 新營社區大學</footer>
+</body>
+</html>
